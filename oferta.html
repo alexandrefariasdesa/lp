@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio 21D — Protocolo Corpo Definido em 21 Dias</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-dark:#0E0E0E;
+  --bg-medium:#161616;
+  --bg-card:rgba(30,30,30,0.85);
+  --bg-card-border:rgba(232,75,138,0.2);
+  --pink:#E84B8A;
+  --pink-light:#F06CA0;
+  --pink-glow:rgba(232,75,138,0.12);
+  --green:#4CAF7D;
+  --green-light:#5EC48E;
+  --green-glow:rgba(76,175,125,0.12);
+  --text-primary:#FFFFFF;
+  --text-secondary:#E0E0E0;
+  --text-muted:#A0A0A0;
+  --red:#E84B4B;
+  --star:#F0C040;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans','Segoe UI',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-dark);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+.container{max-width:780px;margin:0 auto;padding:0 20px}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(180deg,#0a0a0a 0%,var(--bg-dark) 100%);
+  text-align:center;padding:50px 20px 40px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:300px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(232,75,138,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-logo{width:100px;margin:0 auto 24px;position:relative;z-index:1;}
+.hero-logo img{width:100%;height:auto;border-radius:50%;}
+.badge-urgency{display:inline-block;background:var(--pink);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:20px;}
+.hero h1{font-family:var(--font-display);font-size:clamp(28px,5vw,42px);font-weight:900;line-height:1.15;margin-bottom:16px;color:#fff;}
+.hero h1 em{font-style:italic;color:var(--green);}
+.hero .sub{font-size:16px;color:var(--text-secondary);max-width:520px;margin:0 auto 24px;line-height:1.5;}
+.hero .sub u{text-decoration:underline;text-underline-offset:3px;color:#fff;}
+.micro-badges{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:28px;font-size:13px;color:var(--text-secondary);}
+.timer-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:10px;}
+.timer{display:flex;justify-content:center;gap:10px;margin-bottom:24px;}
+.timer-box{background:var(--bg-card);border:1px solid var(--bg-card-border);border-radius:8px;width:72px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.timer-box .num{font-size:28px;font-weight:700;color:#fff;}
+.timer-box .label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-top:2px;}
+.cta-btn{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  color:#fff;font-size:16px;font-weight:700;
+  padding:16px 40px;border-radius:8px;
+  text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;
+  transition:all .2s;
+  box-shadow:0 4px 20px rgba(76,175,125,0.3);
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(76,175,125,0.45);}
+.cta-btn small{display:block;font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;margin-top:4px;opacity:0.85;}
+
+/* ===== PAIN ===== */
+.pain{background:var(--bg-medium);padding:60px 20px;text-align:center;}
+.section-tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:12px;}
+.section-tag.green{color:var(--green);}
+.pain h2{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);font-weight:700;margin-bottom:32px;color:#fff;}
+.pain h2 em{color:var(--pink);font-style:italic;}
+.pain-list{max-width:620px;margin:0 auto 32px;text-align:left;display:flex;flex-direction:column;gap:12px;}
+.pain-item{background:var(--bg-card);border:1px solid rgba(232,75,138,0.15);border-radius:10px;padding:16px 20px;font-size:15px;color:var(--text-secondary);display:flex;align-items:center;gap:14px;}
+.pain-item .x{color:var(--pink);font-size:16px;font-weight:700;flex-shrink:0;}
+.absolution{max-width:520px;margin:0 auto;}
+.absolution strong{display:block;font-size:18px;color:#fff;margin-bottom:6px;}
+.absolution p{color:var(--text-secondary);font-size:15px;}
+.absolution em{color:var(--green);font-style:italic;font-weight:600;}
+
+/* ===== SOLUTION ===== */
+.solution{background:var(--bg-dark);padding:60px 20px;text-align:center;}
+.solution h2{font-family:var(--font-display);font-size:clamp(22px,4vw,32px);font-weight:700;margin-bottom:8px;max-width:600px;margin-left:auto;margin-right:auto;color:#fff;}
+.solution h2 em{color:var(--pink);font-style:italic;}
+.solution .sub{color:var(--text-secondary);margin-bottom:36px;font-size:15px;}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:700px;margin:0 auto;}
+.feature-card{background:var(--bg-card);border:1px solid rgba(76,175,125,0.15);border-radius:12px;padding:24px 18px;text-align:left;}
+.feature-card .icon{font-size:24px;margin-bottom:12px;width:42px;height:42px;background:var(--green-glow);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.feature-card h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px;}
+.feature-card p{font-size:13px;color:var(--text-secondary);line-height:1.5;}
+@media(max-width:600px){.features{grid-template-columns:1fr 1fr;}.micro-badges{gap:12px;}}
+@media(max-width:420px){.features{grid-template-columns:1fr;}}
+
+/* ===== BONUSES ===== */
+.bonuses{background:var(--bg-medium);padding:60px 20px;text-align:center;}
+.bonuses h2{font-family:var(--font-display);font-size:clamp(22px,4vw,32px);font-weight:700;margin-bottom:8px;color:#fff;}
+.bonuses h2 em{color:var(--green);font-style:italic;}
+.bonuses .sub{color:var(--text-secondary);margin-bottom:32px;font-size:15px;}
+.bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:0 auto;}
+.bonus-card{background:var(--bg-card);border:1px solid rgba(232,75,138,0.15);border-radius:12px;padding:24px 20px;text-align:left;}
+.bonus-tag{display:inline-block;background:var(--pink);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:12px;margin-bottom:12px;}
+.bonus-card h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;}
+.bonus-card p{font-size:13px;color:var(--text-secondary);line-height:1.5;}
+@media(max-width:520px){.bonus-grid{grid-template-columns:1fr !important;}}
+
+/* ===== PROOF ===== */
+.proof{background:var(--bg-dark);padding:60px 20px;text-align:center;}
+.proof h2{font-family:var(--font-display);font-size:clamp(22px,4vw,32px);font-weight:700;margin-bottom:8px;color:#fff;}
+.proof h2 em{color:var(--pink);font-style:italic;}
+.proof .sub{color:var(--text-secondary);margin-bottom:36px;font-size:15px;}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:720px;margin:0 auto;}
+.testimonial{background:var(--bg-card);border:1px solid rgba(232,75,138,0.12);border-radius:12px;padding:24px 20px;text-align:left;display:flex;flex-direction:column;}
+.stars{color:var(--star);font-size:14px;margin-bottom:8px;letter-spacing:2px;}
+.quote-icon{font-family:var(--font-display);font-size:32px;color:var(--pink);opacity:0.4;text-align:right;line-height:1;}
+.testimonial blockquote{font-size:13px;color:var(--text-secondary);line-height:1.6;flex:1;margin:8px 0 16px;font-style:italic;}
+.testimonial-badge{display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--pink);border:1px solid var(--pink);padding:4px 10px;border-radius:12px;margin-bottom:12px;}
+.testimonial-author{display:flex;align-items:center;gap:10px;margin-top:auto;}
+.author-avatar{width:36px;height:36px;border-radius:50%;background:var(--pink-glow);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.author-info .name{font-size:13px;font-weight:700;color:#fff;}
+.author-info .meta{font-size:11px;color:var(--text-muted);}
+@media(max-width:600px){.testimonials{grid-template-columns:1fr;max-width:400px;}}
+
+/* ===== PROOF GALLERY (images/videos section) ===== */
+.proof-gallery{background:var(--bg-medium);padding:60px 20px;text-align:center;}
+.proof-gallery h2{font-family:var(--font-display);font-size:clamp(22px,4vw,32px);font-weight:700;margin-bottom:8px;color:#fff;}
+.proof-gallery h2 em{color:var(--green);font-style:italic;}
+.proof-gallery .sub{color:var(--text-secondary);margin-bottom:36px;font-size:15px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:720px;margin:0 auto;}
+.gallery-item{background:var(--bg-card);border:1px solid rgba(76,175,125,0.15);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;}
+.gallery-item img{width:100%;height:auto;display:block;}
+.gallery-placeholder{color:var(--text-muted);font-size:13px;text-align:center;padding:20px;}
+.gallery-placeholder .ico{font-size:32px;margin-bottom:8px;display:block;}
+.video-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:720px;margin:24px auto 0;}
+.video-item{border-radius:12px;overflow:hidden;aspect-ratio:9/16;position:relative;background:var(--bg-card);border:1px solid rgba(232,75,138,0.15);}
+.video-item iframe{width:100%;height:100%;border:none;}
+.video-section-label{text-align:center;margin-top:32px;margin-bottom:8px;font-size:13px;color:var(--pink);font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+@media(max-width:600px){.gallery-grid{grid-template-columns:1fr 1fr;}.video-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:420px){.video-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){
+  .cta-btn{font-size:14px;padding:14px 24px;}
+  .cta-btn small{font-size:11px;}
+  .price-installment{font-size:28px;white-space:nowrap;}
+  .price-installment .prefix{font-size:16px;}
+  .price-anchor{font-size:24px;}
+  .price-label{font-size:15px;}
+  .price-cash{font-size:14px;}
+  .offer-card{padding:24px 18px;}
+  .hero{padding:28px 16px 28px;}
+  .hero-logo{width:64px;margin-bottom:14px;}
+  .hero h1{font-size:24px;margin-bottom:10px;}
+  .hero .sub{font-size:14px;margin-bottom:16px;}
+  .micro-badges{margin-bottom:16px;font-size:12px;gap:8px;}
+  .timer-label{margin-bottom:6px;}
+  .timer{margin-bottom:16px;}
+  .timer-box{width:56px;height:56px;}
+  .timer-box .num{font-size:22px;}
+  .badge-urgency{margin-bottom:12px;font-size:10px;padding:5px 12px;}
+}
+
+/* ===== OFFER ===== */
+.offer{background:linear-gradient(180deg,var(--bg-dark),#0a0a0a);padding:60px 20px;text-align:center;}
+.offer h2{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);font-weight:700;margin-bottom:4px;color:#fff;}
+.offer h2 em{color:var(--pink);font-style:italic;}
+.offer-badge{display:inline-block;background:var(--pink);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin:16px 0 24px;}
+.offer-card{background:var(--bg-card);border:1px solid var(--bg-card-border);border-radius:16px;padding:32px 28px;max-width:520px;margin:0 auto;text-align:left;}
+.offer-card h3{font-family:var(--font-display);font-size:18px;text-align:center;margin-bottom:20px;color:#fff;}
+.offer-check{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:14px;color:var(--text-secondary);}
+.offer-check .ck{color:var(--green);font-weight:700;flex-shrink:0;}
+.offer-check .item-price{margin-left:auto;color:var(--red);font-weight:700;font-size:13px;white-space:nowrap;text-decoration:line-through;flex-shrink:0;}
+.offer-total{border-top:2px solid var(--red);margin-top:14px;padding-top:10px;display:flex;justify-content:space-between;font-size:15px;font-weight:700;}
+.offer-total .total-label{color:var(--text-secondary);}
+.offer-total .total-val{color:var(--red);text-decoration:line-through;font-size:20px;}
+.offer-bonus-recap{border-top:1px solid rgba(232,75,138,0.15);margin-top:20px;padding-top:16px;}
+.offer-bonus-recap h4{text-align:center;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;}
+.mini-bonus{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:13px;}
+.mini-bonus .tag{font-size:9px;font-weight:700;color:var(--pink);letter-spacing:1px;}
+.mini-bonus strong{display:block;font-size:13px;color:#fff;}
+.mini-bonus span{font-size:12px;color:var(--text-secondary);}
+.pricing{text-align:center;margin-top:28px;}
+.price-anchor{font-size:32px;color:var(--red);text-decoration:line-through;font-weight:900;}
+.price-label{font-size:18px;color:#00E676;margin:14px 0 6px;font-weight:700;}
+.price-installment{font-size:42px;color:#00E676;font-weight:900;line-height:1.1;}
+.price-installment .prefix{font-size:20px;font-weight:600;}
+.price-cash{font-size:16px;color:#00E676;font-weight:600;margin-top:6px;}
+.price-note{font-size:13px;color:var(--text-muted);margin-top:8px;}
+.trust-row{display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:12px;color:var(--text-muted);}
+
+/* ===== GUARANTEE ===== */
+.guarantee{background:var(--bg-dark);padding:60px 20px;}
+.guarantee-inner{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:600px;margin:0 auto;gap:20px;}
+.guarantee-shield{flex-shrink:0;width:120px;height:120px;background:var(--green-glow);border:3px solid var(--green);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.guarantee-shield .ico{font-size:28px;}
+.guarantee-shield .days{font-family:var(--font-display);font-size:36px;font-weight:900;color:var(--green);}
+.guarantee-shield .days-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);}
+.guarantee-text h3{font-family:var(--font-display);font-size:clamp(22px,3.5vw,28px);font-weight:700;margin-bottom:12px;color:#fff;}
+.guarantee-text p{font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:8px;}
+.guarantee-text p strong{color:#fff;}
+.guarantee-text em{color:var(--green);font-size:14px;font-weight:600;}
+
+/* ===== FAQ ===== */
+.faq{background:var(--bg-medium);padding:60px 20px;text-align:center;}
+.faq h2{font-family:var(--font-display);font-size:clamp(22px,4vw,32px);font-weight:700;margin-bottom:28px;color:#fff;}
+.faq-list{max-width:580px;margin:0 auto;display:flex;flex-direction:column;gap:8px;}
+.faq-item{background:var(--bg-card);border:1px solid rgba(232,75,138,0.12);border-radius:10px;overflow:hidden;}
+.faq-q{padding:16px 20px;font-size:15px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s;color:#fff;}
+.faq-q:hover{background:rgba(232,75,138,0.06);}
+.faq-q .arrow{color:var(--text-muted);transition:transform .2s;font-size:12px;}
+.faq-a{padding:0 20px 16px;font-size:14px;color:var(--text-secondary);line-height:1.6;display:none;}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .arrow{transform:rotate(180deg);}
+
+/* ===== REPITCH ===== */
+.repitch{background:var(--bg-dark);padding:50px 20px;text-align:center;}
+.repitch.alt{background:var(--bg-medium);}
+.repitch h2{font-family:var(--font-display);font-size:clamp(22px,4vw,32px);font-weight:700;margin-bottom:8px;max-width:560px;margin-left:auto;margin-right:auto;color:#fff;}
+.repitch h2 em{color:var(--pink);font-style:italic;}
+.repitch .sub{color:var(--text-secondary);font-size:15px;margin-bottom:6px;}
+.repitch .emotional{color:var(--text-secondary);font-size:15px;margin-bottom:28px;}
+.repitch .emotional strong{color:#fff;}
+.repitch-price{font-size:14px;color:var(--text-muted);margin-top:16px;}
+.repitch-price .val{color:var(--green);font-weight:700;}
+
+/* ===== FINAL CTA ===== */
+.final-cta{
+  background:linear-gradient(180deg,var(--bg-dark),#0a0a0a);
+  padding:60px 20px;text-align:center;position:relative;
+}
+.final-cta h2{font-family:var(--font-display);font-size:clamp(24px,4.5vw,36px);font-weight:700;margin-bottom:8px;max-width:560px;margin-left:auto;margin-right:auto;color:#fff;}
+.final-cta h2 em{color:var(--green);font-style:italic;}
+.final-cta .sub{color:var(--text-secondary);font-size:15px;margin-bottom:6px;}
+.final-cta .emotional{color:var(--text-secondary);font-size:15px;margin-bottom:28px;}
+.final-cta .emotional strong{color:#fff;}
+.final-cta .disclaimer{font-size:12px;color:var(--text-muted);max-width:440px;margin:16px auto 0;line-height:1.5;}
+
+/* ===== STICKY FOOTER ===== */
+.sticky-footer{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(14,14,14,0.95);backdrop-filter:blur(10px);
+  border-top:1px solid rgba(232,75,138,0.2);
+  padding:10px 20px;
+  display:flex;align-items:center;justify-content:center;gap:20px;
+  transform:translateY(100%);transition:transform .3s;
+}
+.sticky-footer.visible{transform:translateY(0);}
+.sticky-info .product-name{font-size:14px;font-weight:700;color:#fff;}
+.sticky-info .product-price{font-size:12px;}
+.sticky-info .product-price s{color:var(--red);margin-right:4px;}
+.sticky-info .product-price strong{color:var(--green);}
+.sticky-cta{
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  color:#fff;font-size:13px;font-weight:700;
+  padding:10px 24px;border-radius:6px;text-decoration:none;
+  text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;
+}
+.bottom-spacer{height:60px;}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-logo">
+      <!-- Logo Desafio 21D -->
+      <img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/cb7077e3-bad8-45bf-83bf-adf4f2f7860f.png" alt="Desafio 21D">
+    </div>
+    <div class="badge-urgency">🔴 OFERTA EXPIRA EM BREVE</div>
+    <h1>Emagreça de 3 a 7kg em<br><em>21 Dias</em> com Treinos em Casa</h1>
+    <p class="sub">Treinos curtos, alimentação sem restrição, sem academia. <u>Resultados visíveis já nos primeiros dias.</u></p>
+    <div class="micro-badges">
+      <span>⏱ Treinos de 20 min</span>
+      <span>📱 Vídeo aulas passo a passo</span>
+      <span>🛡 7 dias de garantia</span>
+    </div>
+    <div class="timer-label">PREÇO COM DESCONTO ACABA EM:</div>
+    <div class="timer">
+      <div class="timer-box"><span class="num t-h">21</span><span class="label">Horas</span></div>
+      <div class="timer-box"><span class="num t-m">00</span><span class="label">Min</span></div>
+      <div class="timer-box"><span class="num t-s">00</span><span class="label">Seg</span></div>
+    </div>
+    <a href="https://pay.hotmart.com/W105109352R?off=bhwaaqsf&checkoutMode=10" class="cta-btn">QUERO COMEÇAR AGORA →</a>
+  </div>
+</section>
+
+<!-- ===== PAIN ===== -->
+<section class="pain">
+  <div class="container">
+    <div class="section-tag">SEJA HONESTA CONSIGO MESMA</div>
+    <h2>Quantas vezes você já <em>desistiu?</em></h2>
+    <div class="pain-list">
+      <div class="pain-item"><span class="x">✕</span> Você começa uma dieta na segunda, mas no final de semana já saiu do plano</div>
+      <div class="pain-item"><span class="x">✕</span> Paga academia, mas não vai ou não sabe o que fazer quando chega lá</div>
+      <div class="pain-item"><span class="x">✕</span> Já seguiu influenciadora no Instagram, mas não vê resultado porque falta um método de verdade</div>
+      <div class="pain-item"><span class="x">✕</span> Se sente travada, inchada, presa no mesmo corpo há meses</div>
+      <div class="pain-item"><span class="x">✕</span> Quer emagrecer, mas não tem tempo para rotinas complicadas de academia e dieta restritiva</div>
+    </div>
+    <div class="absolution">
+      <strong>Isso não é culpa sua.</strong>
+      <p>O problema nunca foi falta de vontade. O problema é que ninguém te deu um <em>método simples e que funciona pra sua vida real</em>. Até agora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUTION ===== -->
+<section class="solution">
+  <div class="container">
+    <div class="section-tag green">A SOLUÇÃO</div>
+    <h2>O Desafio 21D foi criado para quem está cansada <em>de sofrer pra emagrecer</em></h2>
+    <p class="sub">Tudo o que você precisa, organizado, simples e direto ao ponto.</p>
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">📋</div>
+        <h3>Plano de 21 Dias</h3>
+        <p>Treinos dia a dia, sem adivinhação. Você só precisa dar play e seguir.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎬</div>
+        <h3>Vídeo Aulas Completas</h3>
+        <p>Cada exercício explicado passo a passo. Sem dúvida na execução.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">⏱</div>
+        <h3>Treinos de 20 min</h3>
+        <p>Curtos, intensos e eficientes. Sem perder horas na academia.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🏠</div>
+        <h3>Faça em Casa</h3>
+        <p>Seu corpo é a única ferramenta que você precisa. Zero equipamento.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📈</div>
+        <h3>Progressão Real</h3>
+        <p>A dificuldade aumenta gradualmente. Você sente a evolução semana a semana.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">💬</div>
+        <h3>Suporte no WhatsApp</h3>
+        <p>Tire dúvidas diretamente com a equipe. Você não está sozinha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BONUSES ===== -->
+<section class="bonuses">
+  <div class="container">
+    <div class="section-tag">🎁 BÔNUS EXCLUSIVOS</div>
+    <h2>Você leva muito <em>mais</em> do que treinos</h2>
+    <p class="sub">Além do protocolo completo, preparamos presentes especiais para turbinar seus resultados.</p>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span style="font-size:20px;">🧘</span>
+          <span class="bonus-tag">BÔNUS #1</span>
+        </div>
+        <h3>Aulas de Hipopressivo com Especialista</h3>
+        <p>Trabalhe o abdômen de dentro pra fora. A técnica que reduz barriga e fortalece o core sem fazer abdominal tradicional.</p>
+      </div>
+      <div class="bonus-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span style="font-size:20px;">🥗</span>
+          <span class="bonus-tag">BÔNUS #2</span>
+        </div>
+        <h3>Dietas Flexíveis com Nutricionista</h3>
+        <p>Montadas pela nutricionista. Emagreça comendo de tudo com equilíbrio. Sem restrição, sem passar fome, sem gastar neurônio.</p>
+      </div>
+      <div class="bonus-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span style="font-size:20px;">🏆</span>
+          <span class="bonus-tag">BÔNUS #3</span>
+        </div>
+        <h3>Desafios Extras Mensais</h3>
+        <p>Todo mês um desafio novo de 7 ou 14 dias para manter você motivada, engajada e com resultados acelerados.</p>
+      </div>
+      <div class="bonus-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span style="font-size:20px;">💬</span>
+          <span class="bonus-tag">BÔNUS #4</span>
+        </div>
+        <h3>Grupo Motivacional no WhatsApp</h3>
+        <p>Suporte de segunda a segunda. Grupo fechado só para alunas. Tire dúvidas, compartilhe resultados. Você não vai desistir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL PROOF — IMAGENS ===== -->
+<section class="proof">
+  <div class="container">
+    <div class="section-tag">RESULTADOS REAIS</div>
+    <h2>Elas já passaram por onde <em>você está agora</em></h2>
+    <p class="sub">Resultados reais de alunas que seguiram o método da Karine.</p>
+    <div class="gallery-grid" id="proofGallery1">
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/JdRCI.jpg" alt="Resultado aluna"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After7-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/5TSVd.jpg" alt="Resultado aluna"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After10-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After9-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/24487534-97ad-4683-85f9-6eef8986492e.jpg" alt="Resultado aluna"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After36-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After35-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After33-scaled.jpeg" alt="Antes e depois"></div>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/XWhlHEg5f9k" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/cFz8-calRdI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/ok4PgEgFAmc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/TjLy8S2S2BU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/P3Tnin0leJw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFFER ===== -->
+<section class="offer">
+  <div class="container">
+    <div class="section-tag">OFERTA ESPECIAL</div>
+    <h2>Quanto vale a transformação<br><em>do seu corpo?</em></h2>
+    <div class="offer-badge">OFERTA POR TEMPO LIMITADO</div>
+    
+    <div class="offer-card">
+      <h3>Desafio 21D — Acesso Completo</h3>
+      
+      <div class="offer-check"><span class="ck">✓</span> Plano completo de 21 dias estruturado <span class="item-price">R$ 197,00</span></div>
+      <div class="offer-check"><span class="ck">✓</span> Vídeo aulas passo a passo <span class="item-price">R$ 97,00</span></div>
+      <div class="offer-check"><span class="ck">✓</span> 5 aulas de cardio queimador de 20 min <span class="item-price">R$ 47,00</span></div>
+      <div class="offer-check"><span class="ck">✓</span> Garantia incondicional de 7 dias</div>
+      
+      <div style="border-top:1px solid rgba(232,75,138,0.2);margin:16px 0;padding-top:14px;">
+        <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;text-align:center;">+ Bônus Exclusivos</div>
+        <div class="offer-check"><span class="ck">🎁</span> Aulas de Hipopressivo com Especialista <span class="item-price">R$ 97,00</span></div>
+        <div class="offer-check"><span class="ck">🎁</span> Dietas Flexíveis com Nutricionista <span class="item-price">R$ 97,00</span></div>
+        <div class="offer-check"><span class="ck">🎁</span> Desafios Extras Mensais <span class="item-price">R$ 65,00</span></div>
+        <div class="offer-check"><span class="ck">🎁</span> Grupo Motivacional no WhatsApp (seg a seg) <span class="item-price">R$ 97,00</span></div>
+      </div>
+      
+      <div class="offer-total">
+        <span class="total-label">Total:</span>
+        <span class="total-val">R$ 697,00</span>
+      </div>
+      
+      <div class="pricing">
+        <div class="price-anchor">R$ 697,00</div>
+        <div class="price-label">por apenas:</div>
+        <div class="price-installment"><span class="prefix">4x de</span> R$ 8,14</div>
+        <div class="price-cash">ou R$ 29,90 à vista</div>
+        <div class="price-note">Pagamento único. Sem mensalidades.</div>
+      </div>
+      
+      <div style="text-align:center;margin-top:24px;">
+        <div class="timer-label" style="margin-bottom:8px;">ESTA OFERTA EXPIRA EM:</div>
+        <div class="timer" style="margin-bottom:20px;">
+          <div class="timer-box"><span class="num t-h">21</span><span class="label">Horas</span></div>
+          <div class="timer-box"><span class="num t-m">00</span><span class="label">Min</span></div>
+          <div class="timer-box"><span class="num t-s">00</span><span class="label">Seg</span></div>
+        </div>
+        <a href="https://pay.hotmart.com/W105109352R?off=bhwaaqsf&checkoutMode=10" class="cta-btn" style="width:100%;display:block;">GARANTIR MINHA VAGA →<small>Acesso imediato após confirmação</small></a>
+        <div class="trust-row">
+          <span>🔒 Compra segura</span>
+          <span>🛡 Dados protegidos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GUARANTEE ===== -->
+<section class="guarantee">
+  <div class="guarantee-inner">
+    <div class="guarantee-shield" style="width:180px;height:180px;background:transparent;border:none;flex-shrink:0;">
+      <img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/7e8beba6-e5a8-42cd-8022-87abcd04964f.png" alt="Garantia de 7 dias" style="width:100%;height:100%;object-fit:contain;">
+    </div>
+    <div class="guarantee-text">
+      <h3>Garantia Incondicional de 7 Dias</h3>
+      <p>Experimente sem risco. Se dentro de 7 dias você sentir que o Desafio 21D não é para você, <strong>devolvemos 100% do seu dinheiro</strong>. Sem perguntas, sem burocracia.</p>
+      <em>O risco é todo nosso. A decisão é toda sua.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+  <div class="container">
+    <div class="section-tag">DÚVIDAS FREQUENTES</div>
+    <h2>Ainda tem alguma dúvida?</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Preciso de equipamento para fazer os treinos? <span class="arrow">▼</span></div>
+        <div class="faq-a">Não. Todos os treinos foram pensados para você fazer em casa, usando apenas o peso do seu corpo. Você só precisa de um espaço pequeno e um celular para assistir às aulas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Sou iniciante, consigo acompanhar? <span class="arrow">▼</span></div>
+        <div class="faq-a">Sim. O protocolo foi criado com progressão gradual. Começa do nível iniciante e vai evoluindo semana a semana no seu ritmo. A Karine explica cada exercício passo a passo nas vídeo aulas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Como funciona o acesso? <span class="arrow">▼</span></div>
+        <div class="faq-a">Após a confirmação do pagamento, você recebe acesso imediato a todo o conteúdo na plataforma. Pode assistir pelo celular, tablet ou computador, no horário que preferir.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">E se eu não gostar? Posso pedir reembolso? <span class="arrow">▼</span></div>
+        <div class="faq-a">Sim. Você tem 7 dias de garantia incondicional. Se por qualquer motivo sentir que o protocolo não é para você, basta pedir e devolvemos 100% do valor. Sem perguntas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Quanto tempo dura cada treino? <span class="arrow">▼</span></div>
+        <div class="faq-a">Os treinos de musculação duram em média 20 minutos. Os cardios também são de 20 minutos. São treinos curtos, intensos e pensados para caber na rotina de quem tem pouco tempo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Por quanto tempo tenho acesso? <span class="arrow">▼</span></div>
+        <div class="faq-a">[PREENCHER — ex: Você terá acesso por X meses a todo o conteúdo do protocolo.]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL PROOF #2 — GALERIA (imagens/vídeos) ===== -->
+<section class="proof-gallery">
+  <div class="container">
+    <div class="section-tag green">TRANSFORMAÇÕES REAIS</div>
+    <h2>Mais de 1.000 mulheres <em>já mudaram</em></h2>
+    <p class="sub">Resultados reais de alunas que seguiram o método da Karine.</p>
+    <div class="gallery-grid" id="proofGallery2">
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After30-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After25-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/effbfd5d-a1f5-4210-a868-c071422015521.jpg" alt="Resultado aluna"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After8-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/d7262160-8e10-4aab-8010-96f91e10695d.jpg" alt="Resultado aluna"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/a554aee3-df93-4a58-8b16-01545f0ce3a5-1.jpg" alt="Resultado aluna"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/88cd0c62-7518-4585-93d7-e824ffd410b3.jpg" alt="Resultado aluna"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After15.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After13-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/Fitness-Before_After5-scaled.jpeg" alt="Antes e depois"></div>
+      <div class="gallery-item"><img src="https://metodokarineribeiro.com.br/wp-content/uploads/2026/04/511551e0-d799-47b2-a5ee-122eefe72a7c.jpg" alt="Resultado aluna"></div>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/ki9tFirzdTA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/03A-2BW8LtA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/uUm4SkUYydM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/8LiOJIFD6Q4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-item"><iframe src="https://www.youtube.com/embed/kHlw3tEv7UU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REPITCH #2 (após prova social extra) — MESMA ANCORAGEM ===== -->
+<section class="offer">
+  <div class="container">
+    <div class="section-tag">ÚLTIMA CHANCE</div>
+    <h2>Quanto vale a transformação<br><em>do seu corpo?</em></h2>
+    <div class="offer-badge">OFERTA POR TEMPO LIMITADO</div>
+    
+    <div class="offer-card">
+      <h3>Desafio 21D — Acesso Completo</h3>
+      
+      <div class="offer-check"><span class="ck">✓</span> Plano completo de 21 dias estruturado <span class="item-price">R$ 197,00</span></div>
+      <div class="offer-check"><span class="ck">✓</span> Vídeo aulas passo a passo <span class="item-price">R$ 97,00</span></div>
+      <div class="offer-check"><span class="ck">✓</span> 5 aulas de cardio queimador de 20 min <span class="item-price">R$ 47,00</span></div>
+      <div class="offer-check"><span class="ck">✓</span> Garantia incondicional de 7 dias</div>
+      
+      <div style="border-top:1px solid rgba(232,75,138,0.2);margin:16px 0;padding-top:14px;">
+        <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;text-align:center;">+ Bônus Exclusivos</div>
+        <div class="offer-check"><span class="ck">🎁</span> Aulas de Hipopressivo com Especialista <span class="item-price">R$ 97,00</span></div>
+        <div class="offer-check"><span class="ck">🎁</span> Dietas Flexíveis com Nutricionista <span class="item-price">R$ 97,00</span></div>
+        <div class="offer-check"><span class="ck">🎁</span> Desafios Extras Mensais <span class="item-price">R$ 65,00</span></div>
+        <div class="offer-check"><span class="ck">🎁</span> Grupo Motivacional no WhatsApp (seg a seg) <span class="item-price">R$ 97,00</span></div>
+      </div>
+      
+      <div class="offer-total">
+        <span class="total-label">Total:</span>
+        <span class="total-val">R$ 697,00</span>
+      </div>
+      
+      <div class="pricing">
+        <div class="price-anchor">R$ 697,00</div>
+        <div class="price-label">por apenas:</div>
+        <div class="price-installment"><span class="prefix">4x de</span> R$ 8,14</div>
+        <div class="price-cash">ou R$ 29,90 à vista</div>
+        <div class="price-note">Pagamento único. Sem mensalidades.</div>
+      </div>
+      
+      <div style="text-align:center;margin-top:24px;">
+        <div class="timer-label" style="margin-bottom:8px;">ESTA OFERTA EXPIRA EM:</div>
+        <div class="timer" style="margin-bottom:20px;">
+          <div class="timer-box"><span class="num t-h">21</span><span class="label">Horas</span></div>
+          <div class="timer-box"><span class="num t-m">00</span><span class="label">Min</span></div>
+          <div class="timer-box"><span class="num t-s">00</span><span class="label">Seg</span></div>
+        </div>
+        <a href="https://pay.hotmart.com/W105109352R?off=bhwaaqsf&checkoutMode=10" class="cta-btn" style="width:100%;display:block;">GARANTIR MINHA VAGA →<small>Acesso imediato após confirmação</small></a>
+        <div class="trust-row">
+          <span>🔒 Compra segura</span>
+          <span>🛡 Dados protegidos</span>
+        </div>
+      </div>
+    </div>
+    
+    <p style="text-align:center;margin-top:20px;font-size:12px;color:var(--text-muted);max-width:440px;margin-left:auto;margin-right:auto;">Ao clicar, você será direcionada para a página de pagamento seguro. Após a confirmação, recebe acesso imediato a todo o conteúdo.</p>
+  </div>
+</section>
+
+<div class="bottom-spacer"></div>
+
+<!-- ===== STICKY FOOTER ===== -->
+<div class="sticky-footer" id="stickyFooter">
+  <div class="sticky-info">
+    <div class="product-name">Desafio 21D</div>
+    <div class="product-price"><s>R$ 697,00</s> <strong>R$ 29,90</strong></div>
+  </div>
+  <a href="https://pay.hotmart.com/W105109352R?off=bhwaaqsf&checkoutMode=10" class="sticky-cta">GARANTIR MINHA VAGA →</a>
+</div>
+
+<script>
+// Countdown timer — syncs all timers on page
+(function(){
+  let total=21*3600;
+  function tick(){
+    if(total<=0)return;
+    total--;
+    const hh=Math.floor(total/3600),mm=Math.floor((total%3600)/60),ss=total%60;
+    document.querySelectorAll('.t-h').forEach(e=>e.textContent=String(hh).padStart(2,'0'));
+    document.querySelectorAll('.t-m').forEach(e=>e.textContent=String(mm).padStart(2,'0'));
+    document.querySelectorAll('.t-s').forEach(e=>e.textContent=String(ss).padStart(2,'0'));
+  }
+  setInterval(tick,1000);
+})();
+// Sticky footer
+(function(){
+  const f=document.getElementById('stickyFooter'),h=document.querySelector('.hero');
+  window.addEventListener('scroll',()=>{
+    f.classList.toggle('visible',window.scrollY>h.offsetHeight);
+  });
+})();
+</script>
+<!-- UTM Passthrough Hotmart -->
+<script>let prefix=["https://payment.hotmart.com","https://pay.hotmart.com"];function getParams(){let t="",e=window.top.location.href,r=new URL(e);if(null!=r){let a=r.searchParams.get("utm_source"),n=r.searchParams.get("utm_medium"),o=r.searchParams.get("utm_campaign"),m=r.searchParams.get("utm_term"),c=r.searchParams.get("utm_content");-1!==e.indexOf("?")&&(t="&sck="+a+"|"+n+"|"+o+"|"+m+"|"+c)}return t}!function(){var t=new URLSearchParams(window.location.search);t.toString()&&document.querySelectorAll("a").forEach(function(e){for(let r=0;r<prefix.length;r++)-1!==e.href.indexOf(prefix[r])&&(-1===e.href.indexOf("?")?e.href+="?"+t.toString()+getParams():e.href+="&"+t.toString()+getParams())})}();</script>
+
+<!-- Meta Pixel (deferred) -->
+<script>window.addEventListener('load',function(){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','570881189377512');fbq('track','PageView')});</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=570881189377512&ev=PageView&noscript=1"/></noscript>
+
+</body>
+</html>
